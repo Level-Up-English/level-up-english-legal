@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete your account — Level Up English</title>
+    <style>
+      :root { --ink:#102a25; --muted:#5b706a; --paper:#f8faf5; --mint:#d8f1df; --lime:#c9ef71; --line:#d9e5dd; --deep:#0c5b45; --danger:#b42318; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      a { color:var(--deep); }
+      .shell { width:min(720px, calc(100% - 40px)); margin:auto; padding:48px 0 64px; }
+      h1 { font-size:36px; line-height:1.1; letter-spacing:-.04em; margin:0 0 16px; }
+      h2 { font-size:22px; margin:28px 0 8px; }
+      p, li { color:var(--muted); }
+      .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin-top:24px; }
+      button { min-height:48px; padding:0 20px; border-radius:10px; border:1px solid var(--ink); font:inherit; font-weight:750; cursor:pointer; }
+      .primary { background:var(--ink); color:#fff; }
+      .danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+      .secondary { background:transparent; color:var(--ink); }
+      .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+      .hidden { display:none; }
+      .error { color:var(--danger); font-weight:700; margin-top:12px; }
+      .ok { color:var(--deep); font-weight:700; margin-top:12px; }
+      .muted { font-size:14px; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <h1>Delete your Level Up English account</h1>
+      <p>You can delete your account and all data saved to it (lesson progress, saved words and sentences) from this page, or inside the app under <strong>Settings → Account → Delete account</strong>.</p>
+
+      <div class="card" id="step-sign-in">
+        <h2>Step 1: Sign in with Google</h2>
+        <p>We use Google sign-in only to verify which account to delete. We never keep your sign-in token on this page after you close it.</p>
+        <div class="row">
+          <button id="google-sign-in" class="primary" type="button">Continue with Google</button>
+        </div>
+        <p id="sign-in-error" class="error" role="alert"></p>
+      </div>
+
+      <div class="card hidden" id="step-confirm">
+        <h2>Step 2: Delete your account</h2>
+        <p>Signed in as <strong id="account-email"></strong>.</p>
+        <p>This permanently deletes your account and all synced data. It cannot be undone.</p>
+        <div class="row">
+          <button id="delete-account" class="danger" type="button">Delete my account</button>
+          <button id="cancel-delete" class="secondary" type="button">Cancel</button>
+        </div>
+        <p id="delete-error" class="error" role="alert"></p>
+      </div>
+
+      <div class="card hidden" id="step-done">
+        <h2>Account deleted</h2>
+        <p class="ok">Your account and synced data have been permanently deleted.</p>
+        <div class="row">
+          <button id="sign-out-done" class="secondary" type="button">Finish</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="config-warning">
+        <p class="error">This page is not configured yet. Please contact support or use the in-app delete button.</p>
+      </div>
+
+      <p class="muted" style="margin-top:28px">
+        Read our <a href="./privacy.html">Privacy Policy</a> and
+        <a href="./terms.html">Terms of Service</a>.
+      </p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Owner setup: fill these from the Supabase dashboard (publishable/anon
+      // key only — NEVER put the server-only secret key here).
+      const SUPABASE_URL = 'https://ahbggeajolvkstkebrdf.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_aHwWL1gpVOmdKSZi5B0eEw_e5Z69uY8';
+
+      const $ = (id) => document.getElementById(id);
+      const signInCard = $('step-sign-in');
+      const confirmCard = $('step-confirm');
+      const doneCard = $('step-done');
+      const configWarning = $('config-warning');
+      let client = null;
+
+      function showError(id, message) {
+        $(id).textContent = message || '';
+      }
+
+      function showSignedIn(session) {
+        if (!session || !session.user) {
+          return;
+        }
+        $('account-email').textContent = session.user.email || 'your Google account';
+        signInCard.classList.add('hidden');
+        doneCard.classList.add('hidden');
+        confirmCard.classList.remove('hidden');
+      }
+
+      async function init() {
+        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !window.supabase) {
+          signInCard.classList.add('hidden');
+          configWarning.classList.remove('hidden');
+          return;
+        }
+        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const { data } = await client.auth.getSession();
+        if (data.session) {
+          showSignedIn(data.session);
+        }
+        client.auth.onAuthStateChange((_event, session) => {
+          if (session) {
+            showSignedIn(session);
+          } else if (doneCard.classList.contains('hidden')) {
+            confirmCard.classList.add('hidden');
+            signInCard.classList.remove('hidden');
+          }
+        });
+      }
+
+      $('google-sign-in').addEventListener('click', async () => {
+        if (!client) return;
+        showError('sign-in-error', '');
+        const { error } = await client.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.href.split('#')[0] },
+        });
+        if (error) {
+          showError('sign-in-error', 'Google sign-in failed. Please try again.');
+        }
+      });
+
+      $('cancel-delete').addEventListener('click', async () => {
+        if (!client) return;
+        await client.auth.signOut();
+        confirmCard.classList.add('hidden');
+        signInCard.classList.remove('hidden');
+      });
+
+      $('delete-account').addEventListener('click', async () => {
+        if (!client) return;
+        showError('delete-error', '');
+        $('delete-account').disabled = true;
+        try {
+          const { data, error } = await client.functions.invoke('delete-account', {
+            method: 'POST',
+          });
+          if (error || !data || data.deleted !== true) {
+            throw new Error('delete_failed');
+          }
+          confirmCard.classList.add('hidden');
+          doneCard.classList.remove('hidden');
+          try { await client.auth.signOut(); } catch (_) {}
+        } catch (_) {
+          showError('delete-error', 'Could not delete the account. Please try again.');
+        } finally {
+          $('delete-account').disabled = false;
+        }
+      });
+
+      $('sign-out-done').addEventListener('click', async () => {
+        if (client) {
+          try { await client.auth.signOut(); } catch (_) {}
+        }
+        doneCard.classList.add('hidden');
+        signInCard.classList.remove('hidden');
+      });
+
+      init();
+    </script>
+  </body>
+</html>

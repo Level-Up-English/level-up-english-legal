@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy — Level Up English</title>
+    <style>
+      :root { --ink:#102a25; --muted:#5b706a; --paper:#f8faf5; --line:#d9e5dd; --deep:#0c5b45; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      a { color:var(--deep); }
+      .shell { width:min(760px, calc(100% - 40px)); margin:auto; padding:48px 0 64px; }
+      h1 { font-size:36px; line-height:1.1; letter-spacing:-.04em; margin:0 0 8px; }
+      h2 { font-size:22px; margin:30px 0 8px; }
+      p, li { color:var(--muted); }
+      .updated { color:var(--muted); font-size:14px; }
+      .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin-top:22px; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Level Up English — last updated 17 December 2026</p>
+
+      <div class="card">
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Google account email</strong> when you sign in with Google. We use it only to identify your account and sign you in.</li>
+          <li><strong>Learning data saved to your account:</strong> lesson progress, saved words and sentences, and study activity. This is stored in our Supabase database and linked to your account.</li>
+          <li><strong>App activity and usage needed for learning features:</strong> lesson progress, saved items and review activity on your device and, when signed in, synced to your account.</li>
+          <li><strong>Local app data on your phone:</strong> settings, downloaded captions, temporary audio and recordings. Voice recordings and audio stay on your device in this version.</li>
+          <li><strong>Crash reports and diagnostics (Crashlytics, when enabled):</strong> crash logs, device model, operating system version and app version used to find and fix errors. We do not log passwords, tokens or emails.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Services that process data</h2>
+        <ul>
+          <li><strong>Google Sign-In:</strong> verifies your Google account when you choose Continue with Google. Google shares your email address and basic profile with the app and our backend.</li>
+          <li><strong>Supabase:</strong> our backend provider for account sign-in, database storage of your synced learning data, and Edge Functions (for example account deletion). Supabase processes data on our behalf.</li>
+          <li><strong>Crashlytics:</strong> error-monitoring service (when enabled) that receives crash and diagnostic reports described above so we can fix stability problems.</li>
+          <li><strong>AI providers:</strong> some learning features (such as translation or answer feedback) may send text (for example a word, sentence or your typed/spoken answer converted to text) to an AI provider through our backend. We do not send your name, email or account ID to AI providers.</li>
+          <li><strong>Advertising partners (later, for the free version):</strong> free users may see banner ads served by an advertising partner such as Google AdMob. Ads may use device identifiers and approximate/coarse information allowed by the ad partner; paid users will not see ads. We will update this policy and the store Data Safety form before ads are switched on.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Speech and AI processing</h2>
+        <p>Pronunciation practice uses your phone's speech recognition. On some devices, the phone's speech service may process your voice (for example, Google's speech service). We do not upload your practice recordings to our server.</p>
+        <p>Some learning features may send text to an AI provider through our backend as described above. We do not send your name, email or account ID to AI providers, and we do not store voice recordings on our server.</p>
+      </div>
+
+      <div class="card">
+        <h2>How we use data</h2>
+        <ul>
+          <li>To sign you in and keep your progress and saved words/sentences across sessions/devices.</li>
+          <li>To provide learning features and enforce free/paid limits.</li>
+          <li>To monitor crashes and errors and improve reliability, without logging passwords, tokens or emails.</li>
+          <li>To show ads to free users later, if ads are enabled, and to keep paid users ad-free.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Sharing and security</h2>
+        <ul>
+          <li>We do not sell your personal data.</li>
+          <li>We share data only with the service providers listed above to run the app (sign-in, backend database/functions, crash monitoring, AI text processing, and later ads for free users).</li>
+          <li>Data is sent over encrypted HTTPS connections in release builds. Account tokens stay in the phone's secure storage.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Retention and deletion</h2>
+        <p>Your account data is kept while your account exists. You can delete your account and synced data at any time:</p>
+        <ul>
+          <li>Inside the app: <strong>Settings → Account → Delete account</strong>.</li>
+          <li>On the web: <a href="./account-deletion.html">Account deletion page</a>.</li>
+        </ul>
+        <p>Deletion removes your sign-in account and the data rows linked to it. Signing out removes local synced data only after it uploads successfully; if upload fails, local data stays on the device until you sign in again or clear app storage. Clearing app storage in phone settings removes all local app data.</p>
+      </div>
+
+      <div class="card">
+        <h2>Data Safety summary (matches Play Console form)</h2>
+        <ul>
+          <li><strong>Collected:</strong> email address, app activity/learning progress, saved content, crash logs and diagnostics (when Crashlytics is enabled).</li>
+          <li><strong>Purpose:</strong> account management, app functionality, analytics/error monitoring, and later advertising for free users.</li>
+          <li><strong>Shared with processors:</strong> Google Sign-In, Supabase, Crashlytics, AI providers for text features, and later ad partners for free users' ads.</li>
+          <li><strong>Security:</strong> encrypted in transit; account data deletable in-app and on the web.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Contact</h2>
+        <p>For privacy questions or deletion help, use the support contact listed on the app's store page. See also our <a href="./terms.html">Terms of Service</a>.</p>
+      </div>
+    </main>
+  </body>
+</html>
